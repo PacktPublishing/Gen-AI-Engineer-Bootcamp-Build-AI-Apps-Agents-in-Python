@@ -32,4 +32,12 @@ def send():
     print(session)
     return redirect(url_for('home'))
 
+
+@app.route('/clear')
+def clear():
+    session['thread_id'] = str(uuid.uuid4())
+    session['messages'] = []
+    return redirect(url_for('home'))
+
+
 app.run(debug=True)

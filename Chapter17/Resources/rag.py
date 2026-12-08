@@ -4,6 +4,7 @@ from langchain.messages import HumanMessage, SystemMessage
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_community.document_loaders import PyPDFDirectoryLoader, DirectoryLoader, TextLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 load_dotenv()
 directory = "My Documents"
@@ -19,10 +20,15 @@ text_docs = text_loader.load()
 
 docs = pdf_docs + text_docs
 
+# Split the documents into chunks
+# all-MiniLM-L6-v2 reads only the first 256 tokens of each input, so the chunks are kept short
+text_splitter = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=100)
+chunks = text_splitter.split_documents(docs)
+
 # Creating embeddings and vector store
 embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 vector_store = InMemoryVectorStore(embeddings)
-vector_store.add_documents(docs)
+vector_store.add_documents(chunks)
 
 # Get user query
 user_query = input('Enter your query: ')
