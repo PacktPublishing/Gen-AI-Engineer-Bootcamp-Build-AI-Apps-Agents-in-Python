@@ -6,7 +6,7 @@ from langchain.chat_models import init_chat_model
 
 load_dotenv()
 
-image_path = "images/img_2.png"
+image_path = "images/img.png"
 mime_type, _ = mimetypes.guess_type(image_path)
 
 with open(image_path, 'rb') as file:
@@ -20,7 +20,7 @@ model = init_chat_model("gemini-3.5-flash-lite", model_provider="google_genai")
 
 # Create message
 message = [{"role": "user",
-           "content": [{"type": "text", "text": "What is the ethnicity of the people in the image"},
+           "content": [{"type": "text", "text": "Describe what you see in this image."},
                        {"type": "image", "base64": image_base64, "mime_type": mime_type}]
             }]
 
